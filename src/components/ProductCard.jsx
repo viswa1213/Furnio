@@ -6,6 +6,13 @@ import heart from "../assets/Heart.png";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import product from "../Data/product.json";
+import { isInWishList, addInWishList, removeInWishList } from "../features/wishListSlice";
+import { useDispatch } from "react-redux";
+import wishIn from "../assets/wishIn.png";
+import { useSelector } from "react-redux";
+import wishOut from "../assets/wishOut.png";
+import { addToCart } from "../features/cartSlice";
+
 function ProductCard({
   pImg,
   pBadgeContent,
@@ -17,20 +24,17 @@ function ProductCard({
   productId,
   isCartClicked,
   setIsCartClicked,
-  cart,
-  setCart
 }) {
   const [isHover, setisHover] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
- function isCartClicked(){
+   const isWishListed = useSelector((state) =>
+        isInWishList(state.wishList, productId)
+    );
+
+ const handleCartClick = () => {
    setIsCartClicked(true)
-   
-   const productInCart = cart.find((product) => Number(product.productId) == Number(productId))
-   if(productInCart){
-      setCart((prevcart) => prevcart.map((item) => Number(item.productId) === Number(productId) ? {...item,productQuantity:Number(item.productQuantity)+1} : item))
-   }
-   else{
     const cartItem = {
       "productImg" : pImg,
       "productId" :productId,
@@ -38,9 +42,24 @@ function ProductCard({
       "productAmount" : pOrignalAmount,
       "productQuantity" : 1,
     }
-      setCart((prevcart) => [...prevcart,cartItem])
-   }
+    dispatch(addToCart(cartItem));
  }
+ const handleWishList = () => {
+        if (isWishListed) {
+        dispatch(removeInWishList(productId));
+        }
+        else {
+        const wishListItem = {
+            productImg: pImg,
+            productId: productId,
+            productName: pName,
+            productAmount: pOrignalAmount,
+            productQuantity: 1,
+        };
+
+        dispatch(addInWishList(wishListItem));
+    }
+   }
   return (
     <>
       <div
@@ -72,7 +91,7 @@ function ProductCard({
 
         {isHover &&(
         <div className="w-[285px] h-[446px] flex flex-col justify-center items-center absolute inset-0 bg-black/50 gap-10 ">
-          <button onClick={isCartClicked} className={`text-[#B88E2F] w-[202px] h-[48px] bg-white text-[16px] font-poppins font-semibold hover:cursor-grab ${isHover ? "opacity-100" : ""}`}>
+          <button onClick={handleCartClick} className={`text-[#B88E2F] w-[202px] h-[48px] bg-white text-[16px] font-poppins font-semibold hover:cursor-grab ${isHover ? "opacity-100" : ""}`}>
             Add to Cart 
           </button>
           <div className=" flex flex-row gap-10">
@@ -84,12 +103,12 @@ function ProductCard({
               <img src={compare} alt="" />
               <div className="text-[16px] text-white">Compare</div>
             </div>
-            <button><div className="flex flex-row justify-center items-center gap-[5px]">
-              <img src={heart} alt="" />
-              <div className="text-[16px] text-white">Like</div>
-            </div></button>
+            <button onClick={handleWishList} className="flex flex-row justify-center items-center gap-[5px]">
+              <img src={isWishListed ? wishIn : heart} alt="" className="h-[20px] w-[20px]" />
+              <span className="text-[16px] text-white">Like</span>
+            </button>
           </div>
-          <Link to = {`/product/${productId}`}><button className="bg-white w-[80px] h-[50px] text-[20px] text-[#B88E2F] rounded-xl hover:cursor-pointer font-poppins">View</button></Link>
+          <Link to = {`/product/${productId}`}><button className="bg-white w-[80px] h-[50px] text-[20px] text-[#B88E2F] hover:cursor-pointer font-poppins">View</button></Link>
         </div>
       )}
       </div>

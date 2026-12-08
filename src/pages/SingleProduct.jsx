@@ -9,6 +9,7 @@ import { useState } from "react";
 import imgMap from "../Data/imageMap";
 import Product from "../Data/product.json";
 import { useParams } from "react-router-dom";
+
 function Singleproduct() {
 
   const {id} = useParams();
@@ -36,7 +37,7 @@ function Singleproduct() {
       </div>
 
       <section className="min-h-screen w-full flex flex-col justify-center items-center">
-            <SingleProductComp productName={product.productName} productImg={product.productImg}/>
+            <SingleProductComp productName={product.productName} productImg={product.productImg} productId = {id}/>
       </section>
       <div className="w-full h-[2px] bg-[#9F9F9F]"></div>
 

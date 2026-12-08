@@ -27,20 +27,18 @@ import { useState } from "react";
 import imgMap from "../Data/imageMap";
 import successIcon from "../assets/successIcon.png";
 import closeIcon from "../assets/closeIcon.png";
-function Home({cart,setCart}) {
+function Home() {
 
   const Images = {
     caurosel1,
     caurosel2,
     caurosel3
   }
-
-  const navigate = useNavigate();
   const [isCartClicked ,setIsCartClicked] = useState(false);
   return (
     <div className="relative">
       <div className="min-h-screen w-full flex flex-col">
-        <Navbar onCartClick={() => navigate("/cart")}/>
+        <Navbar/>
         <div
           className=" flex-1 h-[500px] w-full bg-amber-200 bg-cover bg-center flex items-end justify-end p-30 pt-20"
           style={{ backgroundImage: `url(${homebg})` }}
@@ -86,8 +84,6 @@ function Home({cart,setCart}) {
             productId = {product.productId}
             isCartClicked = {isCartClicked}
             setIsCartClicked = {setIsCartClicked}
-            cart = {cart}
-            setCart = {setCart}
             />
             );
           })}

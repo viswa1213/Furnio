@@ -5,11 +5,15 @@ import Delete from "../assets/delete1.png";
 import Footer from "../components/Footer";
 import minus from "../assets/minus.png";
 import plus from "../assets/plus.png";
-function Cart({cart,setCart}){
+import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { decreaseQuantityAtCart, deleteAtCart, increaseQuantityAtCart, totalAmount } from "../features/cartSlice";
+function Cart(){
 
-    const totalAmount = cart.reduce((total,item) => {
-        return total + (Number(item.productAmount) * Number(item.productQuantity));
-    },0);
+    const dispatch = useDispatch();
+    const cartItems = useSelector((state) => state.cart.cartItems);
+    const Total = useSelector((state) => totalAmount(state.cart));
     return(
         <>
        <section>
@@ -28,26 +32,23 @@ function Cart({cart,setCart}){
                     </tr>
                 </thead>
                 <tbody className="">
-                    {cart.map((item) => {
-                         console.log("Image key:", item.productImg);
-                        console.log("Image source:", item.productImg);
-
+                    {cartItems.map((item) => {
                     return(
                         <tr key={item.productId}>
-                        <td><img className="w-[105px] h-[105px]" src={item.productImg}  alt="NOOOO" /></td>
-                        <td>{item.productName}</td>
+                        <td><Link to={`/product/${item.productId}`}><img className="w-[105px] h-[105px]" src={item.productImg}  alt="NOOOO" /></Link></td>
+                        <td className="hover:underline hover:cursor-pointer"><Link to={`/product/${item.productId}`}>{item.productName}</Link></td>
                         <td>Rs.{item.productAmount}</td>
                         <td className="text-center space-x-5 align-middle">
                            <div className="flex justify-center items-center gap-10">
-                             <button className="cursor-pointer" onClick={() => {setCart((prevCart) => prevCart.map((p) => p.productId == item.productId ? {...p,productQuantity: Number(p.productQuantity)+1} : p ))}}><img src={plus} alt="" /></button>
+                             <button className="cursor-pointer" onClick={() => dispatch(increaseQuantityAtCart(item.productId))}><img src={plus} alt="" /></button>
                         <input value={item.productQuantity} style={{
         width: `${Math.max(String(item.productQuantity).length * 12 + 16, 30)}px`
-    }} className="h-[30px] text-center  placeholder:text-center bg-white border-1" onChange={(e) => {setCart((prevCart) => prevCart.map((p) => p.productId == item.productId ? {...p,productQuantity: Number(e.target.value)} : p ))}} type="text" name="" id="" placeholder={item.productQuantity} />
-                          <button className="cursor-pointer" onClick={() => {setCart((prevCart) => prevCart.map((p) => p.productId == item.productId ? {...p,productQuantity:Math.max(Number(p.productQuantity)-1,1)} : p ))}}><img src={minus} alt="" /></button>
+    }} className="h-[30px] text-center  placeholder:text-center bg-white border-1" readOnly type="text" name="" id="" placeholder={item.productQuantity} />
+                          <button className="cursor-pointer" onClick={() => dispatch(decreaseQuantityAtCart(item.productId))}><img src={minus} alt="" /></button>
                            </div>
                         </td>
                         <td>Rs.{Number(item.productAmount) * Number(item.productQuantity)}</td>
-                        <td><button className="cursor-pointer" onClick={() => setCart((prevCart) => prevCart.filter((p) => p.productId != item.productId))}><img src={Delete} alt="" /></button></td>
+                        <td><button className="cursor-pointer" onClick={() => dispatch(deleteAtCart(item.productId))}><img src={Delete} alt="" /></button></td>
                         </tr>
                     )})}
                 </tbody>
@@ -57,19 +58,17 @@ function Cart({cart,setCart}){
                 <div className="flex flex-col justify-start gap-5">
                     <div className="flex flex-row gap-10 justify-start">
                     <div className="font-poppins font-medium">Subtotal</div>
-                    <div>Rs.{totalAmount}</div>
+                    <div>Rs.{Total}</div>
                 </div>
                 <div className="flex flex-row gap-10 justify-start">
                     <div className="font-poppins font-medium">Total</div>
-                    <div className="text-[20px] text-[#B88E2F]">Rs.  {totalAmount}</div>
+                    <div className="text-[20px] text-[#B88E2F]">Rs.  {Total}</div>
                 </div>
                 </div>
                 <button className="w-[222px] h-[58.95px] border-2 rounded-2xl">Check Out</button>
             </div>
         </div>
        </section>
-
-
        <section>
         <Banner/>
         <Footer/>

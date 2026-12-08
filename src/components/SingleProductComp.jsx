@@ -9,7 +9,26 @@ import twitter from "../assets/twitter.png";
 import facebook from "../assets/facebook.png";
 import linkedin from "../assets/linkedin1.png";
 import imgMap from "../Data/imageMap";
-function SingleProductComp({productName , productImg}) {
+import { useState } from "react";
+import Product from "../Data/product.json";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../features/cartSlice";
+function SingleProductComp({productName , productImg ,productId}) {
+  const [pQuantity,setPQuantity] = useState(1);
+
+  const dispatch = useDispatch();
+  const AddtoCartFunction = () => {
+    const productOrg = Product.find((item) => Number(item.productId) === Number(productId));
+      const cartItem = {
+      "productImg" : imgMap[productOrg.productImg],
+      "productId" : productOrg.productId,
+      "productName" : productOrg.productName,
+      "productAmount" : productOrg.ProductOrignalAmount,
+      "productQuantity" : pQuantity,
+    }
+    console.log(pQuantity);
+    dispatch(addToCart(cartItem));
+  }
   return (
     <>
       <div className="flex flex-row justify-around items-start gap-[100px]">
@@ -69,15 +88,15 @@ function SingleProductComp({productName , productImg}) {
 
           <div className=" flex flex-row items-center gap-[10px]">
             <div className="w-[123px] h-[64px] border-1 rounded-2xl flex flex-row justify-around items-center">
-              <button className="">-</button>
-              <div>1</div>
-              <button className="">+</button>
+              <button onClick={() => setPQuantity(Math.max(1,pQuantity-1))} className="hover:cursor-pointer">-</button>
+              <div>{pQuantity}</div>
+              <button onClick={() => setPQuantity(pQuantity+1)} className="hover:cursor-pointer">+</button>
             </div>
 
-            <div className="w-[215px] h-[64px] border-1 rounded-2xl flex justify-center items-center">
+            <button onClick={AddtoCartFunction} className="w-[215px] h-[64px] border-1 rounded-2xl flex justify-center items-center hover:cursor-pointer">
               {" "}
               Add To Cart
-            </div>
+            </button>
             <div className="w-[215px] h-[64px] border-1 rounded-2xl flex justify-center items-center gap-[10px]">
               <button>+</button>
               <div>Compare</div>

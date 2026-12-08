@@ -7,10 +7,10 @@ import Banner from "../components/Banner";
 import Product from "../Data/product.json";
 import { useState } from "react";
 import imgMap from "../Data/imageMap";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import successIcon from "../assets/successIcon.png";
 import closeIcon from "../assets/closeIcon.png";
-function Shop({cart,setCart}){
+function Shop(){
   const [currentPage , setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(16);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -38,6 +38,7 @@ function Shop({cart,setCart}){
         <div className="grid grid-cols-4 place-items-center p-10 gap-[10px]">
             {visibleProduct.map((product) => (
                <ProductCard
+            key={product.productId}
             pBadgeContent={product.productBadgeContent}
             pBadgeType={product.productBadgeType}
             pImg={imgMap[product.productImg]}
@@ -48,8 +49,6 @@ function Shop({cart,setCart}){
             productId = {product.productId}
             isCartClicked = {isCartClicked}
             setIsCartClicked = {setIsCartClicked}
-            cart = {cart}
-            setCart = {setCart}
           />
             ))}
         </div>
