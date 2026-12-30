@@ -9,7 +9,7 @@ import Checkout from "./pages/Checkout";
 import Cart from "./pages/Cart";
 import { Analytics } from "@vercel/analytics/react"
 import { useState } from "react";
-
+import WishList from "./pages/WishList";
 function App() {
 
   const [cart,setCart] = useState([]);
@@ -24,6 +24,7 @@ function App() {
           <Route path="/contact" element={<Contact/>}></Route>
           <Route path="/cart" element={<Cart/>}></Route>
           <Route path="/checkout" element={<Checkout/>}></Route>
+          <Route path="/wishList" element={<WishList/>}></Route>
         </Routes>
       </BrowserRouter>
       <Analytics/>

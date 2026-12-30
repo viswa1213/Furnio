@@ -18,7 +18,7 @@ function Cart(){
         <>
        <section>
         <Navbar/>
-        <CoverImg/>
+        <CoverImg currentPage={"Cart"}/>
        </section>
        <section>
         <div className="flex flex-row gap-5 justify-around items-start p-10">

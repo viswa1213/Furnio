@@ -11,7 +11,10 @@ const wishList = createSlice({
     reducers:{
         addInWishList: (state,action) => {
             const product = action.payload;
-            state.wishListItems.push(product);
+            const isAlreadyInWishList = state.wishListItems.find((item) => Number(item.productId) == Number(product.productId))
+            if(!isAlreadyInWishList){
+                state.wishListItems.push(product);
+            }
         },
 
         removeInWishList: (state,action) => {

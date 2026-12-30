@@ -33,7 +33,7 @@ function Shop(){
     return(
         <>
        <Navbar onCartClick={() => navigate("/cart")}/>
-        <CoverImg/>
+        <CoverImg currentPage={"Shop"}/>
         <FilterComp itemsPerPage = {itemsPerPage} setItemsPerPage = {setItemsPerPage} startIndex = {startIndex+1} endIndex = {startIndex+itemsPerPage} totalProduct={Product.length}/>
         <div className="grid grid-cols-4 place-items-center p-10 gap-[10px]">
             {visibleProduct.map((product) => (

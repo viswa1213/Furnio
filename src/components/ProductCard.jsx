@@ -81,7 +81,7 @@ function ProductCard({
 
           <div className="flex flex-row justify-center gap-[10px]">
             <div className="text-[20px] font-poppins font-semibold leading-[150%]">
-              {pAmount}
+              Rs.{pAmount}
             </div>
             <div className="text-[16px] font-poppins leading-[150%] text-[#B0B0B0] line-through">
               {pOrignalAmount}

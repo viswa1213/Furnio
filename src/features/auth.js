@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
     user : null,
-    isAuthenticated : true
+    isAuthenticated : false
 };
 
 const authSlice = createSlice({

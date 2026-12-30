@@ -10,9 +10,11 @@ import { useSelector } from 'react-redux';
 import userLoggedInIMG from "../assets/userLoggedIn.png";
 import userLoggedOutIMG from "../assets/userLoggedOut.png";
 import signInSymbolIMG from "../assets/signInSymbol.png";
+import unknown from "../assets/unknown.png";
 function Navbar(){
 
     const cartItems = useSelector((state) => state.cart.cartItems);
+    const wishListItems = useSelector((state) => state.wishList.wishListItems)
     const isLoggedin = useSelector((state) => state.auth.isAuthenticated);
     const [isUserClicked , setIsUserClicked] = useState(false);
     const navigate = useNavigate();
@@ -34,8 +36,8 @@ function Navbar(){
 
             <div className='flex flex-row items-center gap-[50px]'>
                 <button className='hover:cursor-pointer' onClick={() => setIsUserClicked(!isUserClicked)}><img src={isLoggedin ? loggedIn : loggedOut} alt=""  className='h-[30px] w-[30px]'/></button>
-                <button className='relative hover:cursor-pointer'>
-                    <div className='absolute h-[14px] w-[14px] bg-red-600 -top-1 -right-1 rounded-4xl text-white text-[10px] flex justify-center items-center'>{cartItems.length}</div>
+                <button className='relative hover:cursor-pointer' onClick={() => navigate('/wishList')}>
+                    <div className='absolute h-[14px] w-[14px] bg-red-600 -top-1 -right-1 rounded-4xl text-white text-[10px] flex justify-center items-center'>{wishListItems.length}</div>
                     <img src={favorite} alt="" />
                     </button>
                 <button className='hover:cursor-pointer relative'>
@@ -67,7 +69,7 @@ function Navbar(){
                      ) : (
                         <div className='p-5 flex flex-col justify-center items-start gap-4'>
                             <div className='flex flex-row justify-around items-start gap-[10px]'>
-                                <img src={userLoggedOutIMG} alt="" className='h-[50px] w-[50px]' />
+                                <img src={unknown} alt="" className='h-[40px] w-[40px]' />
                                 <div className='flex flex-col justify-center items-start'>
                                     <div></div>
                                     <div></div>
